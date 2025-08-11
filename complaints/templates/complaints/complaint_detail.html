@@ -1,0 +1,13 @@
+{% extends 'complaints/base.html' %}
+
+{% block title %}Complaint Details{% endblock %}
+
+{% block content %}
+<h2>Complaint by {{ complaint.student_name }}</h2>
+<p><strong>Floor:</strong> {{ complaint.floor }}</p>
+<p><strong>Description:</strong> {{ complaint.description }}</p>
+<p><strong>Status:</strong> {{ complaint.status }}</p>
+
+<a href="{% url 'update_complaint' complaint.pk %}" class="btn btn-warning">Edit</a>
+<a href="{% url 'delete_complaint' complaint.pk %}" class="btn btn-danger">Delete</a>
+{% endblock %}

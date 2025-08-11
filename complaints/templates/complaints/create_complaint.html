@@ -1,0 +1,17 @@
+{% extends 'complaints/base.html' %}
+
+{% block title %}Add New Complaint{% endblock %}
+
+{% block content %}
+<div style="background-image: url('/static/complaints/images/rajiv-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 20px;
+            min-height: 100vh;">
+<h2>File a New Complaint</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Submit Complaint</button>
+</form>
+{% endblock %}

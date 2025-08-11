@@ -1,0 +1,26 @@
+{% extends 'complaints/base.html' %}
+{% load static %}
+{% block title %}All Complaints{% endblock %}
+
+{% block content %}
+<div style="background-image: url('/static/complaints/images/top-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 20px;
+            min-height: 100vh;">
+
+<h2>ALL COMPLAINTS</h2>
+
+    <ul class="list-group">
+        {% for complaint in complaints %}
+            <li class="list-group-item">
+                <a href="{% url 'complaint_detail' complaint.pk %}">{{ complaint.student_name }}</a> - {{ complaint.status }}
+            </li>
+        {% empty %}
+            <li class="list-group-item">No complaint filed.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'create_complaint' %}" class="btn btn-primary mt-3">Add new complaint</a>
+</div>
+{% endblock %}

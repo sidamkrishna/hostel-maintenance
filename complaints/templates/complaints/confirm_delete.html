@@ -1,0 +1,14 @@
+{% extends "complaints/base.html" %}
+{% block title %}Delete Complaint{% endblock %}
+
+{% block content %}
+<h2>Delete Complaint</h2>
+<p>Are you sure you want to delete the complaint by <strong>{{ complaint.student_name }}</strong>?</p>
+<p><strong>Description:</strong> {{ complaint.description }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'complaint_detail' complaint.pk %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
